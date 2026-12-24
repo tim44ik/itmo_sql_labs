@@ -177,16 +177,7 @@ course_db  | 2026-12-24 16:13:37.742 UTC [2658] CONTEXT:  while updating tuple (
 
 ### Фикс
 
-**1. Упорядочить захват блокировок.** Все транзакции обновляют строки в одном порядке (по возрастанию `booking_id`):
-
-```sql
-BEGIN;
-UPDATE booking SET status = 'completed' WHERE booking_id = 9001;
-UPDATE booking SET status = 'completed' WHERE booking_id = 9002;
-COMMIT;
-```
-
-**2. Явная блокировка с сортировкой.** Захватить строки в детерминированном порядке:
+**Явная блокировка с сортировкой.** Захватить строки в детерминированном порядке:
 
 ```sql
 BEGIN;
